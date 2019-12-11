@@ -1,5 +1,5 @@
 # Overview
-VeriATL is an Eclipse-plugin for the ATL language. It allows user to develop ATL program following deductive design-by-contract paradigm: once the users specify correctness of program via contracts, they can statically check whether the developed program meets the correctness criteria anytime during development, without running the code / prepare test cases.
+VeriATL is an Eclipse-plugin for the ATL language. It allows user to develop ATL program following deductive design-by-contract paradigm: once the users specify correctness of program via contracts, they can statically check whether the developed program meets the correctness criteria anytime during development, without running the code / preparing test cases.
 
 # Installation
 0. VeriATL is functional under at least EMF (2018-09), ATL EMFTVM (4.1) and Xtend (2.20.0)
