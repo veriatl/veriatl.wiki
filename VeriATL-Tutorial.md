@@ -7,6 +7,4 @@ VeriATL is an Eclipse-plugin for the ATL language. It allows user to develop ATL
 2. In Eclipse, goto Help -> Install New Software -> Add -> Archive -> Choosing the download archive -> Select VeriATL from Category -> Finish.
 3. Once installed, making sure VeriATL appears in the plugin-list of Eclipse.
 
-<kbd>
-![](images/Installation.PNG)
-</kbd>
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/Installation.PNG"></kbd>
