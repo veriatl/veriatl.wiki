@@ -37,12 +37,16 @@ Model Transformation is specified over source and target metamodels. Let us crea
 
 In this example, our source metamodel is hierarchical state machine, and target model is flattened state machine.
 
+Lets create two files `HSM.ecore` and `FSM.ecore` for source and target metamodels.
+
 <kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.metamodel.create.PNG"></kbd>
 
 
 ######  Create OCL specification.
 
 Following design-by-contract paradigm, we first specify, using OCL expressions, about what are the behaviors our model transformation needs to have.
+
+Lets create a file `HSM2FSMContracts.atl` to host all contracts for our model transformation.
 
 Input behaviors, that specify what kind of input models that model transformation can be applied on, are expressed in preconditions, e.g.
 
@@ -52,12 +56,21 @@ helper context HSM!StateMachine def: unique_hsm_sm_names(): Boolean =
   HSM!StateMachine.allInstances()->forAll(s1,s2 | s1<>s2 implies s1.name<>s2.name);
 ```
 
-Here, we specifies that all state machines have unique names. 
+Here, we specifies that all hierarchical state machines have unique names. 
 
-`[*] Precondition need to annotated with @pre before helper classifier in code`
+`[*] Precondition need to annotated with @pre before helper classifier in contract`
 
-the via preconditions
+Output behaviors, that specify what kind of output models that model transformation are promised to produce, are expressed in postconditions, e.g.
 
+```
+--@post
+helper context FSM!StateMachine def: unique_hsm_sm_names(): Boolean = 
+  HSM!StateMachine.allInstances()->forAll(s1,s2 | s1<>s2 implies s1.name<>s2.name);
+```
+
+Here, we specifies that all flattened state machines should have unique names. 
+
+`[*] Postconditions need to annotated with @post before helper classifier in contract`
 
 ## Static Verification of Model Transformation
 
