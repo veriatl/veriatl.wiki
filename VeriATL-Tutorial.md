@@ -42,21 +42,13 @@ Lets create two files `HSM.ecore` and `FSM.ecore` for source and target metamode
 <kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.metamodel.create.PNG"></kbd>
 
 
-######  Create OCL specification.
+######  Create OCL specification
 
 Following design-by-contract paradigm, we first specify, using OCL expressions, about what are the behaviors our model transformation needs to have.
 
 Lets create a file `HSM2FSMContracts.atl` to host all contracts for our model transformation.
 
-Before fill in more contracts, we need to add some prelude at the top of `HSM2FSMContracts.atl`:
-
-```
--- @atlcompiler emftvm
-module HSM2FSMContracts;
-create OUT : FSM from IN : HSM;
-```
-
-`[*] make sure -- @atlcompiler emftvm appears, otherwise VeriATL cannot detects right files to work with`
+`[*] make sure -- @atlcompiler emftvm at the top of HSM2FSMContracts.atl`
 
 Then, we specify contracts about input/output behaviors of our model transformation.
 
@@ -84,7 +76,54 @@ Here, we specifies that all flattened state machines should have unique names.
 
 `[*] Postconditions need to annotated with @post before helper classifier in contract`
 
+######  Create ATL program
+
+Next, we start to develop model transformation that aims to fulfill our contracts.
+
+Lets create a file `HSM2FSM.atl` to host transformation logic
+
+`[*] make sure -- @atlcompiler emftvm at the top of HSM2FSM.atl`
+
+```
+-- @atlcompiler emftvm
+module HSM2FSM;
+create OUT : FSM from IN : HSM;
+
+rule SM2SM { 
+    from sm1 : HSM!StateMachine
+    to sm2 : FSM!StateMachine ( name <- sm1.name)
+}
+...
+```
+
+For example, here we using `SM2SM` rule simply copies source state machine to the target model (initialized with the same name).
+
 ## Static Verification of Model Transformation
+
+One of the main goal of VeriATL is to quickly and statically determine whehter our current development meets the contract, or diverts from it.
+
+VeriATL can be found when you create a new configuration.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.config.PNG"></kbd>
+
+###### Code Generation
+
+In the new configuration, first fill in setup arguments accordingly.
+
+In verification mode group, select `genBoogie` option, and click `Apply`, and hit `Run`.
+
+If successful, the following text would show on `Console`.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.gen.PNG"></kbd>
+
+In addition, you would find new folder/files under your project `root/`, e.g. 
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.gen.tree.PNG"></kbd>
+
+`[*] redo code generation on every verification attempt`
+
+
+
 
 ## Debugging Transformation
 
