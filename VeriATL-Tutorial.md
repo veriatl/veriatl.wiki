@@ -56,6 +56,8 @@ module HSM2FSMContracts;
 create OUT : FSM from IN : HSM;
 ```
 
+`[*] make sure -- @atlcompiler emftvm appears, otherwise VeriATL cannot detects right files to work with`
+
 Then, we specify contracts about input/output behaviors of our model transformation.
 
 Input behaviors, that specify what kind of input models that model transformation can be applied on, are expressed in preconditions, e.g.
