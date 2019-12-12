@@ -11,13 +11,19 @@ VeriATL is an Eclipse-plugin for the ATL language. It allows user to develop ATL
 
 # Manual
 
-This manual will walk you thorugh some of the main features of VeriATL.
+This manual will walk you thorugh some of the main features of VeriATL. 
+
+The example we used is a transformation from hierarchical state machines to flatterned ones, where compositional states are removed and transitions are re-organized.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.hsm2fsm.example.PNG"></kbd>
 
 `[*] Complete Code for this tutorial can be found at:`
 
 ## Design Model Transformation by Contract
 
-0. Create an ATL project
+######  Create an ATL project
+
+To start with, we create a container ATL project that hosts our development.
 
 <kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.atl.proj.create.PNG"></kbd>
 
@@ -25,9 +31,21 @@ This manual will walk you thorugh some of the main features of VeriATL.
 
 `[*] Make sure the created project has ATL nature`
 
-1. Create OCL specification.
+######  Create Metamodels
 
-Following DbC
+Model Transformation is specified over source and target metamodels. Let us create them first. 
+
+In this example, our source metamodel is hierarchical state machine, and target model is flattened state machine.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.metamodel.create.PNG"></kbd>
+
+
+######  Create OCL specification.
+
+Following design-by-contract paradigm, we first specify what are the behaviors our model transformation needs to have.
+
+
+
 
 ## Static Verification of Model Transformation
 
