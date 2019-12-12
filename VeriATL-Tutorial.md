@@ -42,9 +42,21 @@ In this example, our source metamodel is hierarchical state machine, and target 
 
 ######  Create OCL specification.
 
-Following design-by-contract paradigm, we first specify what are the behaviors our model transformation needs to have.
+Following design-by-contract paradigm, we first specify, using OCL expressions, about what are the behaviors our model transformation needs to have.
 
+Input behaviors, that specify what kind of input models that model transformation can be applied on, are expressed in preconditions, e.g.
 
+```
+--@pre
+helper context HSM!StateMachine def: unique_hsm_sm_names(): Boolean = 
+  HSM!StateMachine.allInstances()->forAll(s1,s2 | s1<>s2 implies s1.name<>s2.name);
+```
+
+Here, we specifies that all state machines have unique names. 
+
+`[*] Precondition need to annotated with @pre before helper classifier in code`
+
+the via preconditions
 
 
 ## Static Verification of Model Transformation
