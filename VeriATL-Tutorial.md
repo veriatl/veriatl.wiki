@@ -48,6 +48,16 @@ Following design-by-contract paradigm, we first specify, using OCL expressions, 
 
 Lets create a file `HSM2FSMContracts.atl` to host all contracts for our model transformation.
 
+Before fill in more contracts, we need to add some prelude at the top of `HSM2FSMContracts.atl`:
+
+```
+-- @atlcompiler emftvm
+module HSM2FSMContracts;
+create OUT : FSM from IN : HSM;
+```
+
+Then, we specify contracts about input/output behaviors of our model transformation.
+
 Input behaviors, that specify what kind of input models that model transformation can be applied on, are expressed in preconditions, e.g.
 
 ```
