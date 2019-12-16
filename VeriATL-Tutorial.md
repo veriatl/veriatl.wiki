@@ -100,9 +100,9 @@ For example, here we using `SM2SM` rule simply copies source state machine to th
 
 ## Static Verification of Model Transformation
 
-One of the main goal of VeriATL is to quickly and statically determine whehter our current development meets the contract, or diverts from it.
+We might want to immediately comprehence whether `SM2SM` in `HSM2FSM` model transformation satifies the contracts developed earlier. One of the main goal of VeriATL is to quickly and statically achieve this.
 
-VeriATL can be found when you create a new configuration.
+VeriATL can be found when user create a new `run configurations ...`.
 
 <kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.config.PNG"></kbd>
 
@@ -112,7 +112,7 @@ In the new configuration, first fill in setup arguments accordingly.
 
 In verification mode group, select `genBoogie` option, and click `Apply`, and hit `Run`.
 
-If successful, the following text would show on `Console`.
+If successful, the following text would show in `Console`.
 
 <kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.gen.PNG"></kbd>
 
@@ -122,8 +122,33 @@ In addition, you would find new folder/files under your project `root/`, e.g.
 
 `[*] redo code generation on every verification attempt`
 
+###### Static Verification
 
+After code generation, performing static verification can be done simply by selecting `verify` option in verification mode group, and choose the name of particular postcondition that user want to verify, and then click `Apply`, and hit `Run`.
 
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.verify.config.PNG"></kbd>
+
+`[*] fill in *all* if want to verify all postconditions`
+
+If successful, the verification result would show in `Console`.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.verify.result.PNG"></kbd>
+
+###### Incremental Static Verification
+
+To speed up verification process, VeriATL supports incremental verification mode. That means if your modify your model transformation rule, VeriATL can compute which postconditions are not affected by this change, and only incrementally verify affected ones.
+
+You can enable this experimental feature by choosing `enable` from `incremental verification option` group, and specifying which model transformation `rule name` has been changed since last modification, and click `Apply`, and hit `Run`.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.inc.config.PNG"></kbd>
+
+If successful, the re-verification result would show in `Console`.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.inc.result.PNG"></kbd>
+
+Notice that in this re-verification, some of postcondition directly reuse the cache result, because VeriATL determines that their result are not affeced by modified rule. 
+
+`[*] do not forget to redo code generation on every verification attempt`
 
 ## Debugging Transformation
 
