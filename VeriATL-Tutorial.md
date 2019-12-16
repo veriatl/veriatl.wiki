@@ -19,7 +19,8 @@ Example:
 * [HSMmodel](https://github.com/veriatl/VeriATL/wiki/images/manual.example.hsm.pdf)
 * [FSMmodel](https://github.com/veriatl/VeriATL/wiki/images/manual.example.fsm.pdf)
 
-`[*] Complete Code for this tutorial can be found at:`
+`[*] Complete Code for this tutorial can be found at:` 
+[here](https://github.com/veriatl/VeriATL/wiki/examples/HSM2FSM.zip)
 
 ## Design Model Transformation by Contract
 
