@@ -124,11 +124,11 @@ In addition, you would find new folder/files under your project `root/`, e.g.
 
 ###### Static Verification
 
-After code generation, performing static verification can be done simply by selecting `verify` option in verification mode group, and choose the name of particular postcondition that user want to verify, and then click `Apply`, and hit `Run`.
+After code generation, performing static verification can be done simply by selecting `verify` option in verification mode group, and choose the name of particular postcondition that user want to verify in `Contract` group, and then click `Apply`, and hit `Run`.
 
 <kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.verify.config.PNG"></kbd>
 
-`[*] fill in *all* if want to verify all postconditions`
+`[*] fill in *all* in `Contract` group if want to verify all postconditions`
 
 If successful, the verification result would show in `Console`.
 
@@ -152,4 +152,21 @@ Notice that in this re-verification, some of postcondition directly reuse the ca
 
 ## Debugging Transformation
 
+Sometimes verifcation fails on a postcondition, we might want to debug in the source code which rule caused the problem.
+
+VeriATL supports debugging mode, which using natural deduction (as in logic sense) to try to pinpoint the guilty rules that cause the bug.
+
+You can enable this experimental feature by choosing `debug` from `verification mode` group, and specify the postcondition name user want to debug in `Contract` group (currently, VeriATL does not support debug all postconditions), and click `Apply`, and hit `Run`.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.debug.config.PNG"></kbd>
+
+If successful, the debug result would show in `Console`.
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.debug.result.PNG"></kbd>
+
+How to read this result? It means that VeriATL detects that the reason postcondition cannot be verified is because of `case0001`. User can find this case in `ROOT_PROJ/Sub-goals/TARGET_POST/caseXXXX`
+
+<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.debug.case.PNG"></kbd>
+
+Open the case in a text editor, it will show which rules are related to the bug. 
 
