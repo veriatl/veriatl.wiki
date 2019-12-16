@@ -15,7 +15,9 @@ This manual will walk you thorugh some of the main features of VeriATL.
 
 The example we used is a transformation from hierarchical state machines to flatterned ones, where compositional states are removed and transitions are re-organized.
 
-<kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.hsm2fsm.example.PNG"></kbd>
+Example: 
+* [HSMmodel](https://github.com/veriatl/VeriATL/wiki/images/manual.example.hsm.pdf)
+* [FSMmodel](https://github.com/veriatl/VeriATL/wiki/images/manual.example.fsm.pdf)
 
 `[*] Complete Code for this tutorial can be found at:`
 
