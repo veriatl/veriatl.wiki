@@ -159,7 +159,9 @@ Sometimes verifcation fails on a postcondition, we might want to debug in the so
 
 VeriATL supports debugging mode, which using natural deduction (as in logic sense) to try to pinpoint the guilty rules that cause the bug.
 
-You can enable this experimental feature by choosing `debug` from `verification mode` group, and specify the postcondition name user want to debug in `Contract` group (currently, VeriATL does not support debug all postconditions), and click `Apply`, and hit `Run`.
+You can enable this experimental feature by choosing `debug` from `verification mode` group, and specify the postcondition name user want to debug in `Contract` group. In this example, fill in postcondition name `fsm_transition_src_multi_lower`, and click `Apply`, and hit `Run`.
+
+`[*] currently, VeriATL does not support debug all postconditions`
 
 <kbd><img src="https://github.com/veriatl/VeriATL/wiki/images/manual.veriatl.debug.config.PNG"></kbd>
 
